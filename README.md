@@ -1,4 +1,4 @@
-# 🎓 School Management System
+# School Management System
 
 <p align="center">
   <strong>A Complete Digital Solution for Modern School Administration</strong>
@@ -16,13 +16,13 @@
 
 ---
 
-## 📌 Project Overview
+## Project Overview
 
 The **School Management System (SMS)** is a web-based application developed to streamline and automate the daily operations of educational institutions. It provides an organized environment for managing student information, teacher records, attendance, fee collection, examinations, and academic activities.
 
 The system reduces manual paperwork, minimizes administrative errors, and ensures that important school information can be managed efficiently from a centralized platform.
 
-## 🎯 Project Objectives
+## Project Objectives
 
 - Digitize and simplify school administrative processes.
 - Maintain accurate student and teacher records.
@@ -32,7 +32,7 @@ The system reduces manual paperwork, minimizes administrative errors, and ensure
 - Generate organized academic and administrative reports.
 - Provide secure access based on user roles.
 
-## ✨ Key Features
+## Key Features
 
 | # | Module | Description |
 |---|---|---|
@@ -46,7 +46,7 @@ The system reduces manual paperwork, minimizes administrative errors, and ensure
 | 08 | Reports Management | Generate academic and administrative reports. |
 | 09 | User Management | Manage users and role-based permissions. |
 
-## 👥 User Roles & Permissions
+##  User Roles & Permissions
 
 The system supports different user roles to ensure organized access and secure management.
 
@@ -58,7 +58,7 @@ The system supports different user roles to ensure organized access and secure m
 | Parent | Monitors children's attendance and academic progress. |
 | Accountant | Handles fee collection and financial records. |
 
-## 🛠️ Technology Stack
+##  Technology Stack
 
 The technologies used in this project are listed below.
 
@@ -73,7 +73,7 @@ The technologies used in this project are listed below.
 
 *Update this table according to the actual technologies used in your project.*
 
-## 📂 Project Structure
+##  Project Structure
 
 ```text
 school-management-system/
@@ -101,7 +101,7 @@ school-management-system/
 
 *The directory structure above is a suggested example. Adjust it to match your actual repository.*
 
-## ⚙️ Installation & Setup
+##  Installation & Setup
 
 Follow these steps to run the project locally.
 
@@ -131,7 +131,7 @@ Install the required dependencies according to your project's technology stack.
 
 Start the application using the appropriate development server or local environment.
 
-## 🔐 Security & Data Management
+##  Security & Data Management
 
 - Role-based access control.
 - Secure user authentication.
@@ -139,7 +139,7 @@ Start the application using the appropriate development server or local environm
 - Controlled access to administrative features.
 - Proper validation of user inputs.
 
-## 🚀 Future Enhancements
+##  Future Enhancements
 
 - Online fee payment integration.
 - SMS and email notifications.
@@ -148,7 +148,7 @@ Start the application using the appropriate development server or local environm
 - Advanced analytics and performance dashboards.
 - Digital report card generation.
 
-## 🤝 Contributing
+##  Contributing
 
 Contributions, suggestions, and improvements are welcome.
 
@@ -158,7 +158,7 @@ Contributions, suggestions, and improvements are welcome.
 4. Push your branch.
 5. Submit a Pull Request.
 
-## 📄 License
+##  License
 
 This project is intended for educational and learning purposes. Add an appropriate open-source license if you plan to distribute it publicly.
 
