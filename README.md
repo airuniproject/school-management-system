@@ -1,171 +1,138 @@
 # School Management System
 
-<p align="center">
-  <strong>A Complete Digital Solution for Modern School Administration</strong>
-</p>
+A console-based **School Management System** built in **C++** for the Programming Fundamentals (PF) semester-1 lab project (CS111L). It manages student records, monthly fees, fee vouchers, and reports, with all data stored in simple text files — no database required.
 
-<p align="center">
-  A centralized platform designed to simplify academic operations, automate administrative tasks, and improve communication between school administrators, teachers, students, and parents.
-</p>
+## Team
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Project-School%20Management-008C95?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Category-Education-2563EB?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Status-In%20Development-orange?style=for-the-badge" />
-</p>
+| Member | Role | Files | Branch |
+|---|---|---|---|
+| **Zain** | Team Leader — common structure, file storage, main menu, reports | `main.cpp`, `models.h`, `storage.h`, `storage.cpp`, `reports.h`, `reports.cpp` | `Zain` |
+| **Khatija** | Student Management | `student.h`, `student.cpp` | `Khadija` |
+| **Hiba** | Fee Management | `fees.h`, `fees.cpp` | `Hiba` |
 
----
+## Features
 
-## Project Overview
+### Student Management (Khatija)
+- Add / register a new student (auto-generated student ID)
+- View all students
+- Update a student record
+- Delete a student record (with confirmation)
+- Register a class and view all classes
+- View students by class
 
-The **School Management System (SMS)** is a web-based application developed to streamline and automate the daily operations of educational institutions. It provides an organized environment for managing student information, teacher records, attendance, fee collection, examinations, and academic activities.
+### Fee Management (Hiba)
+- Submit monthly fee for a student
+- Check fee status: **Paid / Unpaid / Partial**
+- Check previous dues
+- Apply discount and late fine
+- Generate and view fee vouchers
+- Check voucher status
 
-The system reduces manual paperwork, minimizes administrative errors, and ensures that important school information can be managed efficiently from a centralized platform.
+### Reports (Zain)
+- Monthly fee report
+- Defaulter list (students with pending dues)
+- Paid / unpaid report
+- Search student by ID, name, or class
 
-## Project Objectives
+## Project Structure
 
-- Digitize and simplify school administrative processes.
-- Maintain accurate student and teacher records.
-- Automate attendance and academic record management.
-- Simplify fee collection and financial tracking.
-- Improve communication between teachers, students, and parents.
-- Generate organized academic and administrative reports.
-- Provide secure access based on user roles.
-
-## Key Features
-
-| # | Module | Description |
-|---|---|---|
-| 01 | Student Management | Manage student admissions, profiles, and academic records. |
-| 02 | Teacher Management | Maintain teacher profiles, subjects, and information. |
-| 03 | Attendance Management | Record and monitor daily attendance. |
-| 04 | Fee Management | Manage fee payments, vouchers, and outstanding dues. |
-| 05 | Examination Management | Organize examinations, marks, and results. |
-| 06 | Class Management | Manage classes, sections, and student assignments. |
-| 07 | Timetable Management | Organize class schedules and teacher timetables. |
-| 08 | Reports Management | Generate academic and administrative reports. |
-| 09 | User Management | Manage users and role-based permissions. |
-
-##  User Roles & Permissions
-
-The system supports different user roles to ensure organized access and secure management.
-
-| User Role | Responsibilities |
-|---|---|
-| Administrator | Controls and manages the complete school system. |
-| Teacher | Manages attendance, marks, and student performance. |
-| Student | Views personal information, attendance, and results. |
-| Parent | Monitors children's attendance and academic progress. |
-| Accountant | Handles fee collection and financial records. |
-
-##  Technology Stack
-
-The technologies used in this project are listed below.
-
-| Technology | Purpose |
-|---|---|
-| Frontend | User interface and design |
-| Backend | Application logic and processing |
-| Database | Data storage and management |
-| HTML5 | Website structure |
-| CSS3 | Styling and layout |
-| JavaScript | Interactive functionality |
-
-*Update this table according to the actual technologies used in your project.*
-
-##  Project Structure
-
-```text
+```
 school-management-system/
-│
-├── assets/
-│   ├── css/
-│   ├── js/
-│   └── images/
-│
-├── database/
-│
-├── includes/
-│
-├── modules/
-│   ├── students/
-│   ├── teachers/
-│   ├── attendance/
-│   ├── fees/
-│   └── examinations/
-│
-├── index
-├── README.md
-└── .gitignore
+├── main.cpp        # Main menu and navigation (Zain)
+├── models.h        # Common Student and FeeRecord structures (Zain)
+├── storage.h       # Common file-handling functions (Zain)
+├── storage.cpp     # TXT file save / load implementation (Zain)
+├── student.h       # Student Management declarations (Khatija)
+├── student.cpp     # Student Management implementation (Khatija)
+├── fees.h          # Fee Management declarations (Hiba)
+├── fees.cpp        # Fee Management implementation (Hiba)
+├── reports.h       # Reports declarations (Zain)
+└── reports.cpp     # Reports implementation (Zain)
 ```
 
-*The directory structure above is a suggested example. Adjust it to match your actual repository.*
+## Common Data Structures
 
-##  Installation & Setup
+Every member must use these exact field names from `models.h`. Do not rename them, otherwise the parts will not compile together.
 
-Follow these steps to run the project locally.
+```cpp
+struct Student {
+    int studentID;
+    string name;
+    string fatherName;
+    string dob;          // e.g. "2015-03-15"
+    int classNo;         // 1 to 10
+    double monthlyFee;
+    double admissionFee;
+};
 
-**1. Clone the repository**
+struct FeeRecord {
+    int voucherID;
+    int studentID;
+    int month;           // 1 to 12
+    int year;            // e.g. 2026
+    double monthlyFee;
+    double previousDue;
+    double discount;
+    double fine;
+    double paidAmount;
+    double remainingBalance;
+    string status;       // "Paid", "Unpaid", or "Partial"
+};
+```
+
+Fee balance formula:
+
+```cpp
+remainingBalance = monthlyFee + previousDue + fine - discount - paidAmount;
+```
+
+## Data Files
+
+Data is saved in pipe-separated text files, created automatically when the program runs:
+
+| File | Format |
+|---|---|
+| `students.txt` | `studentID\|name\|fatherName\|dob\|classNo\|monthlyFee\|admissionFee` |
+| `fees.txt` | `voucherID\|studentID\|month\|year\|monthlyFee\|previousDue\|discount\|fine\|paidAmount\|remainingBalance\|status` |
+| `vouchers.txt` | Same format as `fees.txt` |
+| `classes.txt` | One class name per line |
+
+## Menu Contracts
+
+`main.cpp` calls exactly these two functions, so their names must not change:
+
+```cpp
+void studentMenu();   // in student.h
+void feeMenu();       // in fees.h
+```
+
+## How to Compile and Run
 
 ```bash
-git clone https://github.com/USERNAME/REPOSITORY.git
+g++ -Wall -Wextra -std=c++17 main.cpp storage.cpp student.cpp fees.cpp reports.cpp -o school.exe
+./school.exe
 ```
 
-**2. Navigate to the project directory**
+## Current Status
 
-```bash
-cd school-management-system
-```
+- ✅ **Stage 1 done:** `models.h`, `storage.h`, `storage.cpp` — common structures and TXT file storage, tested with save/load.
+- 🔄 **In progress:** Student Management (`student.h/.cpp`) and Fee Management (`fees.h/.cpp`).
+- ⏳ **Next:** `main.cpp` main menu and `reports.h/.cpp`.
 
-**3. Install dependencies**
+## Team Rules
 
-Install the required dependencies according to your project's technology stack.
+1. Work only on your own branch and your own files.
+2. Do not edit or rename the leader's files (`models.h`, `storage.h`, `storage.cpp`) or another member's files.
+3. Use the exact field and function names given above.
+4. Save data after every add, update, or delete operation.
+5. Test your part before pushing, and write a clear commit message.
 
-**4. Configure the database**
+## Technology
 
-- Create a database.
-- Import the provided SQL file, if available.
-- Configure database connection settings.
-
-**5. Run the application**
-
-Start the application using the appropriate development server or local environment.
-
-##  Security & Data Management
-
-- Role-based access control.
-- Secure user authentication.
-- Organized database management.
-- Controlled access to administrative features.
-- Proper validation of user inputs.
-
-##  Future Enhancements
-
-- Online fee payment integration.
-- SMS and email notifications.
-- Student and parent mobile applications.
-- Online examination system.
-- Advanced analytics and performance dashboards.
-- Digital report card generation.
-
-##  Contributing
-
-Contributions, suggestions, and improvements are welcome.
-
-1. Fork this repository.
-2. Create a new feature branch.
-3. Commit your changes.
-4. Push your branch.
-5. Submit a Pull Request.
-
-##  License
-
-This project is intended for educational and learning purposes. Add an appropriate open-source license if you plan to distribute it publicly.
+- **Language:** C++17
+- **Storage:** Text files (`.txt`)
+- **Type:** Console application
 
 ---
 
-<p align="center">
-  <strong>School Management System</strong>
-  <br />
-  <em>Making School Administration Smarter, Simpler & More Efficient.</em>
-</p>
+*Developed for educational purposes — PF Semester 1, CS111L Programming Fundamentals (Lab).*
