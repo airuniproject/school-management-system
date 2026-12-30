@@ -12,7 +12,6 @@ All data is stored in simple **text files** — no database required.
 ![Language](https://img.shields.io/badge/Language-C%2B%2B17-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
 ![Course](https://img.shields.io/badge/Course-PF%20Semester%201-2E7D32?style=for-the-badge)
 ![Storage](https://img.shields.io/badge/Storage-TXT%20Files-F57C00?style=for-the-badge)
-![Status](https://img.shields.io/badge/Status-In%20Progress-6A1B9A?style=for-the-badge)
 
 </div>
 
@@ -29,8 +28,6 @@ All data is stored in simple **text files** — no database required.
 - [💾 Data Files](#-data-files)
 - [🧮 Fee Formula & Status](#-fee-formula--status)
 - [🚀 How to Run](#-how-to-run)
-- [📈 Project Status](#-project-status)
-- [🤝 Team Rules](#-team-rules)
 
 ---
 
@@ -60,8 +57,8 @@ Think of a school office register — but on a computer. 📒➡️💻
 > 🔑 **Menu contracts** — the main menu connects to each module through exactly these functions:
 >
 > ```cpp
-> void studentMenu();   // Khatija  → student.h
-> void feeMenu();       // Hiba     → fees.h
+> void studentMenu();   // student.h
+> void feeMenu();       // fees.h
 > ```
 
 ---
@@ -73,7 +70,6 @@ Think of a school office register — but on a computer. 📒➡️💻
 <td width="33%" valign="top">
 
 ### 🎒 Student Management
-*Khatija*
 
 - ➕ Add / register a student (auto ID)
 - 👀 View all students
@@ -87,7 +83,6 @@ Think of a school office register — but on a computer. 📒➡️💻
 <td width="33%" valign="top">
 
 ### 💰 Fee Management
-*Hiba*
 
 - 🧾 Submit monthly fee
 - ✅ Paid / Unpaid / Partial status
@@ -101,7 +96,6 @@ Think of a school office register — but on a computer. 📒➡️💻
 <td width="33%" valign="top">
 
 ### 📊 Reports
-*Zain*
 
 - 📅 Monthly fee report
 - 🚨 Defaulter list
@@ -120,9 +114,9 @@ Think of a school office register — but on a computer. 📒➡️💻
 
 ```mermaid
 flowchart TD
-    A["🏠 Main Menu<br/>(main.cpp — Zain)"] --> B["🎒 Student Menu<br/>studentMenu() — Khatija"]
-    A --> C["💰 Fee Menu<br/>feeMenu() — Hiba"]
-    A --> D["📊 Reports Menu<br/>(reports.cpp — Zain)"]
+    A["🏠 Main Menu<br/>(main.cpp)"] --> B["🎒 Student Menu<br/>studentMenu()"]
+    A --> C["💰 Fee Menu<br/>feeMenu()"]
+    A --> D["📊 Reports Menu<br/>(reports.cpp)"]
     B --> E["🧱 models.h + storage.h/.cpp<br/>Shared structures & file handling"]
     C --> E
     D --> E
@@ -134,9 +128,9 @@ flowchart TD
 
 **Example flow:**
 
-1. 🎒 **Khatija's module** adds *Ali Khan*, Class 5, monthly fee Rs. 5,000 → saved in `students.txt` with ID `1001`.
-2. 💰 **Hiba's module** takes Ali's March fee: Rs. 5,000 − Rs. 500 discount = **Rs. 4,500 paid** → status **Paid**, voucher `5001` generated.
-3. 📊 **Zain's reports** show Ali in the paid list — and anyone who has not paid appears in the defaulter list.
+1. 🎒 **Student module** adds *Ali Khan*, Class 5, monthly fee Rs. 5,000 → saved in `students.txt` with ID `1001`.
+2. 💰 **Fee module** takes Ali's March fee: Rs. 5,000 − Rs. 500 discount = **Rs. 4,500 paid** → status **Paid**, voucher `5001` generated.
+3. 📊 **Reports module** shows Ali in the paid list — and anyone who has not paid appears in the defaulter list.
 
 ---
 
@@ -145,19 +139,19 @@ flowchart TD
 ```text
 school-management-system/
 │
-├── 🏠 main.cpp        # Main menu and navigation          (Zain)
-├── 🧱 models.h        # Student & FeeRecord structures     (Zain)
-├── 💾 storage.h       # File-handling declarations         (Zain)
-├── 💾 storage.cpp     # TXT save / load implementation     (Zain)
+├── 🏠 main.cpp        # Main menu and navigation
+├── 🧱 models.h        # Student & FeeRecord structures
+├── 💾 storage.h       # File-handling declarations    
+├── 💾 storage.cpp     # TXT save / load implementation
 │
-├── 🎒 student.h       # Student module declarations        (Khatija)
-├── 🎒 student.cpp     # Student management logic           (Khatija)
+├── 🎒 student.h       # Student module declarations   
+├── 🎒 student.cpp     # Student management logic      
 │
-├── 💰 fees.h          # Fee module declarations            (Hiba)
-├── 💰 fees.cpp        # Fee & voucher logic                (Hiba)
+├── 💰 fees.h          # Fee module declarations
+├── 💰 fees.cpp        # Fee & voucher logic    
 │
-├── 📊 reports.h       # Reports declarations               (Zain)
-└── 📊 reports.cpp     # Reports implementation             (Zain)
+├── 📊 reports.h       # Reports declarations     
+└── 📊 reports.cpp     # Reports implementation   
 ```
 
 ---
@@ -269,37 +263,11 @@ g++ -Wall -Wextra -std=c++17 main.cpp storage.cpp student.cpp fees.cpp reports.c
 
 ---
 
-## 📈 Project Status
-
-| Stage | Work | Owner | Status |
-|---|---|---|---|
-| 1 | Common structures + file storage (`models.h`, `storage.h/.cpp`) | Zain | ✅ Done |
-| 2 | Student management (`student.h/.cpp`) | Khatija | 🔄 In progress |
-| 3 | Fee management (`fees.h/.cpp`) | Hiba | 🔄 In progress |
-| 4 | Main menu (`main.cpp`) | Zain | ⏳ Next |
-| 5 | Reports (`reports.h/.cpp`) | Zain | ⏳ Next |
-| 6 | Final integration & testing | Whole team | ⏳ Pending |
-
----
-
-## 🤝 Team Rules
-
-- ✅ Work only in **your own files** and **your own branch**.
-- ✅ Use the shared structures from `models.h` exactly as they are — **do not rename fields**.
-- ✅ Save data through the ready functions in `storage.h` — do not write your own file format.
-- ✅ Test your module after every stage before moving to the next.
-- 🚫 Do not edit another member's files.
-- 🚫 Do not recreate `models.h` or `storage` files.
-
----
-
 <div align="center">
 
 ### 🎓 School Management System
 
 *PF Semester 1 · CS111L · Team Project*
-
-**Zain** (Leader) · **Khatija** (Student) · **Hiba** (Fees)
 
 ⭐ Made with teamwork and C++
 
